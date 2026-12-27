@@ -95,8 +95,8 @@ class TrainingPipeline():
         return full_pipeline
 
     def train(self, data_url="customer_segmentation.csv"):
-        mlflow.set_tracking_uri("http://127.0.0.1:7006")
-        mlflow.set_experiment("diabetes-rf")
+        # mlflow.set_tracking_uri("http://127.0.0.1:7006")
+        # mlflow.set_experiment("diabetes-rf")
         df = self.checking_data(data_url)
         self.model = self.build_pipeline()
         df["Cluster"] = self.model.fit_predict(df)
