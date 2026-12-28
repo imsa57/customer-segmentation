@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-API_URL = "http://127.0.0.1:8000/predict"
+API_URL = "https://customer-segmentation-ae94.onrender.com/predict"
 
 st.set_page_config(page_title="Customer Segmentation", layout="wide")
 st.title("Customer Segmentation Predictor")
