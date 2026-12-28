@@ -126,5 +126,5 @@ class TrainingPipeline():
 # Usage Example:
 if __name__ == "__main__":
     trainer = TrainingPipeline(n_clusters=3)
-    clustered_df, trained_pipeline = trainer.train("customer_segmentation.csv")
+    clustered_df, trained_pipeline = trainer.train("data/customer_segmentation.csv")
     print(clustered_df["Cluster"].value_counts())
