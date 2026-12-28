@@ -12,7 +12,10 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import FunctionTransformer, StandardScaler, RobustScaler, MinMaxScaler,OrdinalEncoder
 from transformers import FeatureCreator
 import mlflow
+from mlflow.models import infer_signature
+import dagshub
 
+# mlflow server --backend-store-uri sqlite:///mlflow.db --port 7006
 
 
 class TrainingPipeline():
@@ -95,11 +98,24 @@ class TrainingPipeline():
         return full_pipeline
 
     def train(self, data_url="customer_segmentation.csv"):
-        # mlflow.set_tracking_uri("http://127.0.0.1:7006")
-        # mlflow.set_experiment("diabetes-rf")
+        dagshub.init(repo_owner='imsa57', repo_name='customer-segmentation', mlflow=True)
+
+        mlflow.set_tracking_uri("https://dagshub.com/imsa57/customer-segmentation.mlflow")
+        mlflow.set_experiment("Customer Segmenataion")
         df = self.checking_data(data_url)
-        self.model = self.build_pipeline()
-        df["Cluster"] = self.model.fit_predict(df)
+        with mlflow.start_run(run_name="rf-baseline"):
+            self.model = self.build_pipeline()
+            cluster = self.model.fit_predict(df)
+            signature = infer_signature(df,cluster)
+            df["Cluster"] = cluster
+            mlflow.sklearn.log_model(
+                sk_model=self.model,
+                name="model",
+                signature=signature,
+                serialization_format="skops",
+                skops_trusted_types=["numpy.dtype", "transformers.FeatureCreator"]
+
+            )
 
         os.makedirs('artifacts', exist_ok=True)
         joblib.dump(self.model, os.path.join('artifacts', 'model.pkl'))

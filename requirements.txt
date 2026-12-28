@@ -13,3 +13,4 @@ requests
 shap
 mlflow 
 dagshub
+dvc 
