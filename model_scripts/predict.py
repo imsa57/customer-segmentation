@@ -1,7 +1,7 @@
 
 import joblib
 import os
-from train import TrainingPipeline
+from .train import TrainingPipeline
 import pandas as pd
 
 

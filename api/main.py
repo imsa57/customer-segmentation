@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 import uvicorn
 from typing import Dict
 from api.schema import InputFeature
-from predict import PredictionPipeline
+from model_scripts.predict import PredictionPipeline
 from fastapi.middleware.cors import CORSMiddleware
 
 

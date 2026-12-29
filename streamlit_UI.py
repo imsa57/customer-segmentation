@@ -1,6 +1,8 @@
 import streamlit as st
 import requests
 
+#  https://customer-segmentation-cudd6hkflnpszudth7vwvf.streamlit.app/
+
 API_URL = "https://customer-segmentation-ae94.onrender.com/predict"
 
 st.set_page_config(page_title="Customer Segmentation", layout="wide")

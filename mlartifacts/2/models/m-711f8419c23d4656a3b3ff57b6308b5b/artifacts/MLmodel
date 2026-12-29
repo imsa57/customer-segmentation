@@ -1,0 +1,53 @@
+artifact_path: mlflow-artifacts:/2/models/m-711f8419c23d4656a3b3ff57b6308b5b/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.9
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.10.0
+    skops_trusted_types:
+    - numpy.dtype
+    - model_scripts.transformers.FeatureCreator
+is_signature_from_type_hint: false
+mlflow_version: 3.19.0
+model_id: m-711f8419c23d4656a3b3ff57b6308b5b
+model_size_bytes: 379772
+model_uuid: m-711f8419c23d4656a3b3ff57b6308b5b
+prompts: null
+run_id: 50098cfb1b2c4ce499bb0a7567c41a40
+signature:
+  inputs: '[{"type": "long", "name": "NumWebVisitsMonth", "required": true}, {"type":
+    "double", "name": "Income", "required": false}, {"type": "long", "name": "Response",
+    "required": true}, {"type": "long", "name": "Year_Birth", "required": true}, {"type":
+    "string", "name": "Education", "required": true}, {"type": "long", "name": "Kidhome",
+    "required": true}, {"type": "long", "name": "Teenhome", "required": true}, {"type":
+    "long", "name": "MntWines", "required": true}, {"type": "long", "name": "MntFruits",
+    "required": true}, {"type": "long", "name": "MntMeatProducts", "required": true},
+    {"type": "long", "name": "MntFishProducts", "required": true}, {"type": "long",
+    "name": "MntSweetProducts", "required": true}, {"type": "long", "name": "MntGoldProds",
+    "required": true}, {"type": "long", "name": "NumDealsPurchases", "required": true},
+    {"type": "long", "name": "NumWebPurchases", "required": true}, {"type": "long",
+    "name": "NumCatalogPurchases", "required": true}, {"type": "long", "name": "NumStorePurchases",
+    "required": true}, {"type": "long", "name": "Age", "required": true}, {"type":
+    "long", "name": "Total_child", "required": true}, {"type": "string", "name": "newChild1",
+    "required": true}, {"type": "long", "name": "isGraduated", "required": true},
+    {"type": "long", "name": "Total_spending", "required": true}, {"type": "long",
+    "name": "Total_purchase_count", "required": true}, {"type": "double", "name":
+    "web_share", "required": true}, {"type": "double", "name": "catalog_share", "required":
+    true}, {"type": "double", "name": "store_share", "required": true}, {"type": "double",
+    "name": "wine_share", "required": true}, {"type": "double", "name": "meat_share",
+    "required": true}, {"type": "double", "name": "gold_share", "required": true},
+    {"type": "double", "name": "other_food_share", "required": true}, {"type": "double",
+    "name": "deal_ratio", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int32", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-29 16:47:47.910811'

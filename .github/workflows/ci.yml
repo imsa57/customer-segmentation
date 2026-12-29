@@ -41,7 +41,7 @@ jobs:
               env:
                 DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_TOKEN }}
               run: |
-                python train.py
+                python -m model_scripts.train
                 ls -la artifacts
 
             - name: Upload artifacts

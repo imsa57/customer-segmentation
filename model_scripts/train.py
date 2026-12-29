@@ -10,7 +10,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import FunctionTransformer, StandardScaler, RobustScaler, MinMaxScaler,OrdinalEncoder
-from transformers import FeatureCreator
+from .transformers import FeatureCreator
 import mlflow
 from mlflow.models import infer_signature
 import dagshub
@@ -101,6 +101,9 @@ class TrainingPipeline():
         dagshub.init(repo_owner='imsa57', repo_name='customer-segmentation', mlflow=True)
 
         mlflow.set_tracking_uri("https://dagshub.com/imsa57/customer-segmentation.mlflow")
+        # tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:7006")
+        # mlflow.set_tracking_uri(tracking_uri)
+
         mlflow.set_experiment("Customer Segmenataion")
         df = self.checking_data(data_url)
         with mlflow.start_run(run_name="rf-baseline"):
@@ -113,7 +116,7 @@ class TrainingPipeline():
                 name="model",
                 signature=signature,
                 serialization_format="skops",
-                skops_trusted_types=["numpy.dtype", "transformers.FeatureCreator"]
+                skops_trusted_types=["numpy.dtype", "model_scripts.transformers.FeatureCreator"]
 
             )
 
